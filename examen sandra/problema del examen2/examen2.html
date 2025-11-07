@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi examencito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="bloque" id="mi-header">
+        <h1>mi pagina</h1>
+        <p>esta es mi tienda</p>
+    </header>
+
+    <section class="bloque" id="seccion-principal">
+        <h2>Section: Contenido Central</h2>
+        
+        <article class="bloque" id="articulo-uno">
+            <h3>Artículo 1: Color Sólido</h3>
+            <p>Este es el primer artículo con un color de fondo diferente</p>
+        </article>
+        
+        <article class="bloque" id="articulo-dos">
+            <h3>Artículo 2: Imagen de Fondo</h3>
+            <p>no agregue imagen de fondo </p>
+        </article>
+    </section>
+
+    <section class="bloque" id="seccion-enlaces">
+        <h2>Enlaces de Interés</h2>
+        <ul>
+            <li><a href="https://www.google.com" target="_blank">Google</a></li>
+            <li><a href="https://es.wikipedia.org" target="_blank">Wikipedia</a></li>
+            <li><a href="https://www.w3schools.com" target="_blank">W3Schools (Aprender HTML)</a></li>
+            <li><a href="https://github.com" target="_blank">GitHub</a></li>
+            <li><a href="https://www.youtube.com" target="_blank">YouTube</a></li>
+        </ul>
+        
+        <p>
+            <a href="catalogo.html" class="link-catalogo">Ir al Catálogo de Equipos de Cómputo</a>
+        </p>
+    </section>
+    
+    <hr>
+    
+    <section class="bloque" id="seccion-formulario">
+        <h2>Formulario de Registro</h2>
+        <form id="registroForm">
+            <label for="nombre">Nombre:</label><input type="text" id="nombre" required><span class="error" id="errorNombre"></span>
+            <label for="apellidos">Apellidos:</label><input type="text" id="apellidos" required><span class="error" id="errorApellidos"></span>
+            <label for="telefono">Teléfono (xxx xx xx xx):</label><input type="text" id="telefono" placeholder="Ej: 123 45 67 89" required><span class="error" id="errorTelefono"></span>
+            <label for="password">Password (Min 8):</label><input type="password" id="password" required><span class="error" id="errorPassword"></span>
+            <label>Áreas:</label><div><input type="checkbox" id="intProg" name="interes" value="p"> <label for="intProg" style="display: inline;">Prog</label><span class="error" id="errorIntereses"></span></div>
+            <label for="fechaNacimiento">Fecha Nacimiento:</label><input type="date" id="fechaNacimiento" required>
+            <p><input type="checkbox" id="acepto" required><label for="acepto" style="display: inline;">Acepto datos.</label></p><span class="error" id="errorAcepto"></span>
+
+            <button type="submit">Agregar Cuenta</button>
+        </form>
+
+        <div style="margin-top: 20px;">
+            <h3>Cálculo de Precio</h3>
+            <label for="libroSelect">Libro:</label>
+            <select id="libroSelect">
+                <option value="" disabled selected>--Elegir--</option>
+                <option value="50.00">Libro A (50.00€)</option>
+            </select>
+            <label for="precioBase">Precio Base:</label><input type="number" id="precioBase" readonly>
+            <label for="iva">IVA:</label>
+            <select id="iva"><option value="0.21" selected>21%</option></select>
+            <label for="resultado">Total:</label><input type="text" id="resultado" readonly>
+            <button type="button" onclick="calcularPrecio()">Calcular</button>
+        </div>
+    </section>
+    <footer class="bloque" id="mi-footer">
+        <p>Pie de página de la web</p>
+    </footer>
+    
+    <script src="app.js"></script>
+</body>
+</html>

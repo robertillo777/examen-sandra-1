@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Libros - Registro y Pedido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <form id="registroForm">
+        <h2>Creación de Cuenta</h2>
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" required>
+        <span class="error" id="errorNombre">Falta el nombre.</span>
+
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" id="apellidos" required>
+        <span class="error" id="errorApellidos">Faltan los apellidos.</span>
+
+        <label for="telefono">Teléfono (xxx xx xx xx):</label>
+        <input type="text" id="telefono" placeholder="Ej: 123 45 67 89" required>
+        <span class="error" id="errorTelefono">Formato: xxx xx xx xx.</span>
+
+        <label for="password">Password (Mínimo 8 caracteres):</label>
+        <input type="password" id="password" required>
+        <span class="error" id="errorPassword">Debe tener 8 o más caracteres.</span>
+
+        <label>Áreas de Interés:</label>
+        <div>
+            <input type="checkbox" id="intProg" name="interes" value="programacion"> <label for="intProg" style="display: inline;">Programación</label>
+            <input type="checkbox" id="intDise" name="interes" value="diseño"> <label for="intDise" style="display: inline;">Diseño</label>
+            <input type="checkbox" id="intCien" name="interes" value="ciencias"> <label for="intCien" style="display: inline;">Ciencias</label>
+        </div>
+        <span class="error" id="errorIntereses">Selecciona al menos uno.</span>
+
+        <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+        <input type="date" id="fechaNacimiento" required>
+
+        <p>
+            <input type="checkbox" id="acepto" required>
+            <label for="acepto" style="display: inline;">Acepto los términos de protección de datos.</label>
+        </p>
+        <span class="error" id="errorAcepto">Debes aceptar.</span>
+
+        <button type="submit" id="btnAgregar">Agregar Cuenta</button>
+    </form>
+
+    <hr>
+
+    <div id="seleccionLibros">
+        <h2>Selección y Cálculo de Libros</h2>
+
+        <label for="libroSelect">Libro y Precio Base:</label>
+        <select id="libroSelect">
+            <option value="" disabled selected>--- Selecciona un libro ---</option>
+            <option value="45.99">Libro de Programación (45.99€)</option>
+            <option value="32.50">Libro de Diseño (32.50€)</option>
+            <option value="55.00">Libro de Ciencias (55.00€)</option>
+        </select>
+
+        <label for="precioBase">Precio Base (€):</label>
+        <input type="number" id="precioBase" step="0.01" min="0" readonly placeholder="Se llena automáticamente"> 
+
+        <label for="iva">Tipo de IVA:</label>
+        <select id="iva">
+            <option value="0.10">IVA Reducido (10%)</option>
+            <option value="0.21" selected>IVA Normal (21%)</option>
+        </select>
+
+        <label for="resultado">Precio Total con IVA (€):</label>
+        <input type="text" id="resultado" readonly placeholder="Pulsa 'Calcular'">
+
+        <button type="button" onclick="calcularPrecio()">Calcular</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
